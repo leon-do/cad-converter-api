@@ -8,6 +8,11 @@ export async function POST(req: NextRequest) {
   const file = formData.get("file") as File;
   const outputFormat = (formData.get("outputFormat") as string) ?? "png";
 
+  const apiKey = req.headers.get("x-api-key");
+  if (apiKey !== process.env.CLIENT_SECRET) {
+    return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+  }
+
   if (!file) {
     return NextResponse.json({ success: false, error: "No file provided" }, { status: 400 });
   }

@@ -1,5 +1,13 @@
 # CAD Converter API
 
+## Test
+
+```bash
+curl -X POST http://localhost:3000/api/convert -H "x-api-key: c66f9031dc3b8f424edfe5fe9258ef90" -F "file=@/Users/leondo/Desktop/inputDrawing.dxf" -F "outputFormat=png" --output output.png
+```
+
+## Docs
+
 https://www.npmjs.com/package/@asposecloud/aspose-cad-cloud
 
 ```js
